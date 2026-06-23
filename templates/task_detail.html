@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Details</title>
+
+    <style>
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4f6f9;
+            padding:20px;
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .section{
+            margin-top:25px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th,td{
+            border:1px solid #ddd;
+            padding:10px;
+        }
+
+        th{
+            background:#3498db;
+            color:white;
+        }
+
+        input,select,textarea{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            margin-bottom:10px;
+        }
+
+        button{
+            background:#3498db;
+            color:white;
+            border:none;
+            padding:10px 15px;
+            cursor:pointer;
+        }
+
+        .info{
+            background:#f8f9fa;
+            padding:15px;
+            border-radius:8px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Task Details</h1>
+
+<div class="info">
+
+    <p><strong>Title:</strong> {{ task['title'] }}</p>
+    <p><strong>Description:</strong> {{ task['description'] }}</p>
+    <p><strong>Assigned To:</strong> {{ task['assigned_to'] }}</p>
+    <p><strong>Created By:</strong> {{ task['created_by'] }}</p>
+    <p><strong>Priority:</strong> {{ task['priority'] }}</p>
+    <p><strong>Due Date:</strong> {{ task['due_date'] }}</p>
+    <p><strong>Category:</strong> {{ task['category'] }}</p>
+    <p><strong>Status:</strong> {{ task['status'] }}</p>
+
+</div>
+
+<div class="section">
+
+    <h2>Update Status</h2>
+
+    <form action="/update-task-status/{{ task['id'] }}" method="POST">
+
+        <input
+            type="text"
+            name="changed_by"
+            placeholder="Updated By"
+            required>
+
+        <select name="status">
+
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>On Hold</option>
+            <option>Completed</option>
+            <option>Cancelled</option>
+
+        </select>
+
+        <button type="submit">
+            Update Status
+        </button>
+
+    </form>
+
+</div>
+
+<div class="section">
+
+    <h2>Add Comment</h2>
+
+    <form action="/add-comment/{{ task['id'] }}" method="POST">
+
+        <input
+            type="text"
+            name="added_by"
+            placeholder="Your Name"
+            required>
+
+        <textarea
+            name="comment"
+            rows="4"
+            required>
+        </textarea>
+
+        <button type="submit">
+            Add Comment
+        </button>
+
+    </form>
+
+</div>
+
+<div class="section">
+
+    <h2>Comments</h2>
+
+    <table>
+
+        <tr>
+            <th>Date</th>
+            <th>Added By</th>
+            <th>Comment</th>
+        </tr>
+
+        {% for c in comments %}
+
+        <tr>
+            <td>{{ c['created_at'] }}</td>
+            <td>{{ c['added_by'] }}</td>
+            <td>{{ c['comment_message'] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<div class="section">
+
+    <h2>Status History</h2>
+
+    <table>
+
+        <tr>
+            <th>Date</th>
+            <th>Old Status</th>
+            <th>New Status</th>
+            <th>Changed By</th>
+        </tr>
+
+        {% for h in history %}
+
+        <tr>
+            <td>{{ h['changed_at'] }}</td>
+            <td>{{ h['old_status'] }}</td>
+            <td>{{ h['new_status'] }}</td>
+            <td>{{ h['changed_by'] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</div>
+
+</body>
+</html>

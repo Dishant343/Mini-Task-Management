@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task List</title>
+
+    <style>
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4f6f9;
+            padding:20px;
+        }
+
+        .container{
+            width:95%;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        form{
+            display:flex;
+            gap:10px;
+            margin-bottom:20px;
+            flex-wrap:wrap;
+        }
+
+        input,select{
+            padding:10px;
+        }
+
+        button{
+            padding:10px 15px;
+            background:#3498db;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th,td{
+            padding:10px;
+            border:1px solid #ddd;
+        }
+
+        th{
+            background:#3498db;
+            color:white;
+        }
+
+        a{
+            text-decoration:none;
+            color:#3498db;
+            font-weight:bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Task List</h1>
+
+<form method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search Task"
+        value="{{ search }}">
+
+    <select name="status">
+        <option value="">All Status</option>
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>On Hold</option>
+        <option>Completed</option>
+        <option>Cancelled</option>
+    </select>
+
+    <select name="priority">
+        <option value="">All Priority</option>
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+        <option>Urgent</option>
+    </select>
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+<table>
+
+<tr>
+    <th>Title</th>
+    <th>Assigned To</th>
+    <th>Priority</th>
+    <th>Due Date</th>
+    <th>Category</th>
+    <th>Status</th>
+    <th>Created Date</th>
+    <th>Action</th>
+</tr>
+
+{% for task in tasks %}
+
+<tr>
+
+    <td>{{ task['title'] }}</td>
+    <td>{{ task['assigned_to'] }}</td>
+    <td>{{ task['priority'] }}</td>
+    <td>{{ task['due_date'] }}</td>
+    <td>{{ task['category'] }}</td>
+    <td>{{ task['status'] }}</td>
+    <td>{{ task['created_at'] }}</td>
+
+    <td>
+        <a href="/task/{{ task['id'] }}">
+            View
+        </a>
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
